@@ -19,6 +19,11 @@
       "name": "RefStamp",
       "fsproj": "src/RefStamp/RefStamp.fsproj",
       "tagPrefix": "refstamp-v"
+    },
+    {
+      "name": "JjWorkspaceTidy",
+      "fsproj": "src/JjWorkspaceTidy/JjWorkspaceTidy.fsproj",
+      "tagPrefix": "jjworkspacetidy-v"
     }
   ]
 }

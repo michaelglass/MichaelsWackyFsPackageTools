@@ -3,6 +3,8 @@ obj/
 output/
 artifacts/
 coverage/
+# scripts/install-jj.sh, in CI
+.jj-bin/
 .fsdocs/
 .claude/settings.local.json
 docs/plans/

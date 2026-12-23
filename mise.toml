@@ -124,6 +124,7 @@ dotnet pack src/SyncDocs/SyncDocs.fsproj -c Release -o artifacts/
 dotnet pack src/FsSemanticTagger/FsSemanticTagger.fsproj -c Release -o artifacts/
 dotnet pack src/FsProjLint/FsProjLint.fsproj -c Release -o artifacts/
 dotnet pack src/RefStamp/RefStamp.fsproj -c Release -o artifacts/
+dotnet pack src/JjWorkspaceTidy/JjWorkspaceTidy.fsproj -c Release -o artifacts/
 """
 depends = ["build"]
 

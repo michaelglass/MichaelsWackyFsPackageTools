@@ -9,6 +9,7 @@ A collection of dotnet CLI tools (and one MSBuild package) that aim to make main
 | [SyncDocs](src/SyncDocs/) | Helps keep sections of your README in sync with your docs site |
 | [FsProjLint](src/FsProjLint/) | Validates repo and project structure for NuGet-publishable F# projects (fsproj metadata, SourceLink, LICENSE, and more) |
 | [RefStamp](src/RefStamp/) | MSBuild guard that derives local `dotnet pack` versions from the jj/git source ref -- a dev machine cannot produce a release-shaped version |
+| [JjWorkspaceTidy](src/JjWorkspaceTidy/) | Lists the stale jj workspaces of a repository, and removes them on request without losing work |
 
 CoverageRatchet, formerly part of this collection, now lives at [michaelglass/CoverageRatchet](https://github.com/michaelglass/CoverageRatchet).
 <!-- sync:intro:end -->
@@ -33,6 +34,9 @@ dotnet tool install -g SyncDocs
 
 # Repo/project structure validation for NuGet-publishable F# projects
 dotnet tool install -g FsProjLint
+
+# Listing and removing stale jj workspaces
+dotnet tool install -g JjWorkspaceTidy
 ```
 
 ### Quick verification
@@ -43,6 +47,7 @@ After installing, verify each tool works:
 fssemantictagger --help
 syncdocs --help
 fsprojlint --help
+jj-workspace-tidy --help
 ```
 <!-- sync:getting-started:end -->
 
@@ -91,4 +96,18 @@ fsprojlint
 ```
 
 See the [FsProjLint README](src/FsProjLint/) for the full list of checks.
+
+### JjWorkspaceTidy
+
+JjWorkspaceTidy lists the [jj](https://jj-vcs.github.io/jj/) workspaces of a repository, says which can go and why each other one stays, and removes the ones that can go when you ask it to. It keeps any workspace holding a commit that has not reached trunk, or a file that is in no commit.
+
+```bash
+# What could go, and why the rest stays
+jj-workspace-tidy
+
+# Remove what can go
+jj-workspace-tidy --apply
+```
+
+See the [JjWorkspaceTidy README](src/JjWorkspaceTidy/) for the rules.
 <!-- sync:tool-overviews:end -->

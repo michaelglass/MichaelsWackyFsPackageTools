@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.1" />
+    <PackageReference Include="xunit.v3.mtp-v2" Version="4.0.1" />
+    <PackageReference Include="Unquote" Version="7.0.1" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.11.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/JjWorkspaceTidy/JjWorkspaceTidy.fsproj" />
+    <ProjectReference Include="../Tests.Common/Tests.Common.fsproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="JjFixtures.fs" />
+    <Compile Include="TidyTests.fs" />
+    <Compile Include="ProgramTests.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

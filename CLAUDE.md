@@ -1,9 +1,10 @@
 # FSharpOssTooling
 
-Monorepo containing three dotnet tools for F# OSS project infrastructure:
+Monorepo containing four dotnet tools for F# OSS project infrastructure:
 - SyncDocs — README-to-docs section syncing
 - FsSemanticTagger — semantic versioning with API change detection
 - FsProjLint — validates repo/project structure for NuGet-publishable F# projects
+- JjWorkspaceTidy — lists and removes stale jj workspaces (its tests need `jj` on PATH; CI installs it with `scripts/install-jj.sh`)
 
 CoverageRatchet lives in its own repository (https://github.com/michaelglass/CoverageRatchet); this repo consumes it as a local dotnet tool pinned in `.config/dotnet-tools.json`.
 

@@ -27,6 +27,8 @@ jobs:
       syncdocs-cmd: "dotnet run --project $GITHUB_WORKSPACE/src/SyncDocs/SyncDocs.fsproj --"
       # MSBuild-targets-only package: its tests instrument nothing.
       coverage-exclude: RefStamp
+      # The JjWorkspaceTidy tests run real jj, which no runner image has.
+      pre-build-cmd: bash scripts/install-jj.sh
     permissions:
       contents: read
       checks: write

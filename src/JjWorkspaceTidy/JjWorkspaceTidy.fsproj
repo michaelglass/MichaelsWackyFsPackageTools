@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>jj-workspace-tidy</ToolCommandName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningLevel>5</WarningLevel>
+    <WarnOn>3390;1104;0020;0044;0025;3391;0067;0021;1182</WarnOn>
+    <NoWarn>$(NoWarn);NU1605;MSB3277;NETSDK1188</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>JjWorkspaceTidy</PackageId>
+    <Version>0.1.0-alpha.1</Version>
+    <Authors>michaelglass</Authors>
+    <Description>Lists the stale jj (Jujutsu) workspaces of a repository, and removes them on request without losing work</Description>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/michaelglass/MichaelsWackyFsPackageTools</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>jj;jujutsu;workspace;cleanup;vcs</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.401" PrivateAssets="All" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Jj.fs" />
+    <Compile Include="Tidy.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+</Project>
