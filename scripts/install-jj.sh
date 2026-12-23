@@ -26,12 +26,13 @@ mkdir -p "$directory"
 cd "$directory"
 curl --fail --silent --show-error --location --retry 3 --output "$asset" \
   "https://github.com/jj-vcs/jj/releases/download/v$version/$asset"
-# Windows runners have no shasum, and macOS ones need not have sha256sum.
-if command -v sha256sum > /dev/null; then digest=(sha256sum); else digest=(shasum --algorithm 256); fi
+# Windows runners have no shasum, and the sha256sum of macOS has no --check.
+if command -v shasum > /dev/null; then digest=(shasum --algorithm 256); else digest=(sha256sum); fi
 echo "$sha256  $asset" | "${digest[@]}" --check
 
 case "$asset" in
-  *.zip) unzip -q -o "$asset" ;;
+  # The runner's bash has no unzip; the tar of Windows itself reads zip files.
+  *.zip) /c/Windows/System32/tar.exe -xf "$asset" ;;
   *) tar -xzf "$asset" ;;
 esac
 
