@@ -1,3 +1,19 @@
 {
-  "overrides": {}
+  "overrides": {
+    "Jj.fs": {
+      "line": 96,
+      "branch": 58,
+      "reason": "A jj command that outlives the two-minute limit is killed: no test waits for that. The other missed branches are the compiler's, on `use` and on process start."
+    },
+    "Program.fs": {
+      "line": 73,
+      "branch": 83,
+      "reason": "The help text's lines count as uncovered although a test prints it, `main` is only the entry point, and the wording of the rarer keep reasons is not asserted: the tests assert the reasons themselves."
+    },
+    "Tidy.fs": {
+      "line": 97,
+      "branch": 81,
+      "reason": "IOException handlers beside the UnauthorizedAccessException ones the tests reach."
+    }
+  }
 }

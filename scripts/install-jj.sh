@@ -26,7 +26,9 @@ mkdir -p "$directory"
 cd "$directory"
 curl --fail --silent --show-error --location --retry 3 --output "$asset" \
   "https://github.com/jj-vcs/jj/releases/download/v$version/$asset"
-echo "$sha256  $asset" | shasum --algorithm 256 --check
+# Windows runners have no shasum, and macOS ones need not have sha256sum.
+if command -v sha256sum > /dev/null; then digest=(sha256sum); else digest=(shasum --algorithm 256); fi
+echo "$sha256  $asset" | "${digest[@]}" --check
 
 case "$asset" in
   *.zip) unzip -q -o "$asset" ;;
